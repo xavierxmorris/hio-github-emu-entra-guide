@@ -10,7 +10,7 @@ Detailed implementation guidance for a mining enterprise that wants:
 
 This independent guide was prepared for the Hancock Iron Ore (HIO) scenario using only public information. It is not an official HIO, GitHub, or Microsoft publication and does not imply endorsement. It contains no tenant identifiers, credentials, internal network ranges, employee data, or customer configuration. Obtain customer approval before presenting or adapting it as an HIO deliverable.
 
-> **Recommended target:** a new GitHub Enterprise Cloud enterprise with **Enterprise Managed Users (EMU)**, **Entra OIDC** authentication, and **SCIM** provisioning through the GitHub Enterprise Managed User (OIDC) Entra gallery application.
+> **Recommended target:** a new GitHub Enterprise Cloud enterprise with **Enterprise Managed Users (EMU)**, **Entra OIDC** authentication, and **SCIM** provisioning through the GitHub Enterprise Managed User (OIDC) Entra application. That application is installed when you consent during the GitHub OIDC setup flow; do not add it manually from the gallery.
 
 ## Executive decision
 
@@ -61,16 +61,33 @@ flowchart LR
 
 **Automation plane:** Prefer GitHub Apps with short-lived installation tokens. Avoid user PATs for long-lived automation, except for the required setup-user SCIM token.
 
-## Implementation sequence
+## Workflow
 
-1. [Decide and design](docs/01-decision-and-architecture.md).
-2. [Prepare and secure Microsoft Entra ID](docs/02-entra-tenant-and-identity-design.md).
-3. [Configure GitHub EMU, OIDC, and SCIM](docs/03-github-enterprise-setup.md).
-4. [Pilot and cut over](docs/04-pilot-and-cutover-runbook.md).
-5. [Operate, monitor, and recover](docs/05-operations-security-and-recovery.md).
-6. [Troubleshoot common failures](docs/06-troubleshooting.md).
-7. [Use the implementation checklists](docs/07-validation-checklists.md).
-8. [Review the first-party source register](docs/sources.md).
+```mermaid
+flowchart LR
+    P0[0 Decide] --> P1[1 Prepare Entra]
+    P1 --> P2[2 Bootstrap GitHub]
+    P2 --> P3[3 Enable OIDC]
+    P3 --> P4[4 Configure SCIM]
+    P4 --> P5[5 Provision]
+    P5 --> P6[6 Pilot and cut over]
+    P6 --> P7[7 Operate]
+```
+
+| Phase | Do this | Where | Exit gate | Guide |
+| --- | --- | --- | --- | --- |
+| 0 | Accept EMU restrictions; fix hosting, shortcode, and role model | Paper | Decision gates signed off; EMU enterprise ordered and provisioned; setup-user invitation received | [01](docs/01-decision-and-architecture.md) |
+| 1 | Break-glass accounts, security groups, app-role design, UPN collision check | Entra | Two tested emergency accounts; zero unresolved username collisions | [02](docs/02-entra-tenant-and-identity-design.md) |
+| 2 | Setup user, 2FA, recovery codes, `scim:enterprise` token | GitHub | Credentials vaulted with two custodians | [03 S1-S2](docs/03-github-enterprise-setup.md) |
+| 3 | Enable OIDC SSO, consent, install the Entra application | GitHub then Entra | OIDC enabled; one EMU OIDC app in the tenant | [03 S3-S5](docs/03-github-enterprise-setup.md) |
+| 4 | Assign groups to app roles; SCIM connection, scope, mappings | Entra | Test Connection passes; scope is assigned users and groups only | [03 S6-S9](docs/03-github-enterprise-setup.md) |
+| 5 | Provision on demand, start provisioning, connect teams, scope contractors | Entra and GitHub | Every pilot persona provisions with the correct role | [03 S10-S14](docs/03-github-enterprise-setup.md) |
+| 6 | Pilot cohort, migration waves, cutover day | Both | Pilot success criteria met; rollback triggers agreed | [04](docs/04-pilot-and-cutover-runbook.md) |
+| 7 | Joiner/mover/leaver, monitoring, recovery drills | Both | Offboarding evidenced in GitHub, not just requested in Entra | [05](docs/05-operations-security-and-recovery.md) |
+
+**Ordering rule:** the Entra enterprise application does not exist until you consent during the GitHub OIDC flow in phase 3. Prepare Entra groups in phase 1, but configure the application only after phase 3.
+
+Reference material: [troubleshooting](docs/06-troubleshooting.md) · [validation checklists](docs/07-validation-checklists.md) · [source register](docs/sources.md).
 
 ## Mining-specific design principles
 

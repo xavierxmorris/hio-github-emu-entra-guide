@@ -19,7 +19,7 @@ The target state is:
 | GitHub enterprise type | Enterprise Managed Users | Corporate-owned accounts and IdP-only authentication |
 | Hosting | Decide between GitHub.com and GHE.com data residency before provisioning | Tenant URL, hostname, migration, and data-location implications differ |
 | Authentication | OIDC with Microsoft Entra ID | GitHub recommends OIDC for Entra and supports CAP integration |
-| Provisioning | SCIM through the GitHub Enterprise Managed User (OIDC) gallery app | Supported paved-path lifecycle integration |
+| Provisioning | SCIM through the GitHub Enterprise Managed User (OIDC) application installed by the OIDC consent flow | Supported paved-path lifecycle integration |
 | Source of truth | Existing production corporate Entra tenant | Avoid a shadow identity system and duplicate joiner/leaver processes |
 | User scope | Assigned users and groups | Supports controlled pilot, roles, and least privilege |
 | Team source | Entra security groups | Microsoft 365 groups and nested memberships are unsupported for team connections |

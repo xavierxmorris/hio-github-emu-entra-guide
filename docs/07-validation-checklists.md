@@ -48,6 +48,7 @@
 - [ ] accidental deletion prevention is enabled.
 - [ ] deletion threshold is one below the smallest unacceptable per-cycle event; approver and test are documented.
 - [ ] scope is assigned users and groups.
+- [ ] every team group to be connected to a GitHub team is assigned to the application.
 - [ ] user mappings are reviewed.
 - [ ] group mappings are reviewed.
 - [ ] roles mapping is tested.

@@ -1,5 +1,7 @@
 # 2. Microsoft Entra tenant and identity design
 
+> **Where this fits.** Complete this document before starting the setup runbook in [03](03-github-enterprise-setup.md). It produces the security groups, app-role design, and username assessment that steps S6, S9, and S10 consume, plus the emergency accounts and Conditional Access baseline relied on from [05](05-operations-security-and-recovery.md). The Entra *enterprise application* itself does not exist yet: it is installed when you consent during the GitHub OIDC flow at S3.
+
 ## 2.1 Use the corporate production tenant
 
 Use HIO's established production Entra tenant unless legal separation, data residency, merger, or identity-governance requirements explicitly require another tenant.
@@ -25,7 +27,7 @@ Confirm:
 - administrators can use the Entra admin center;
 - audit and sign-in logs are retained centrally;
 - required licenses are available; and
-- the GitHub enterprise has already been provisioned as EMU.
+- the GitHub EMU enterprise has been **ordered and provisioned by GitHub**, so the setup-user invitation is available. Authentication and provisioning are not configured until [03](03-github-enterprise-setup.md).
 
 ### Licensing gate
 
@@ -111,6 +113,8 @@ GH-TEAM-Platform-EnterpriseAdmins
 
 Nested group membership and Microsoft 365 groups cannot be connected to GitHub teams.
 
+Every team group must also be **assigned to the Enterprise Managed User application** before GitHub can connect it to a team. Plan this alongside the role groups; see [03 S6](03-github-enterprise-setup.md#s6-assign-pilot-groups-to-app-roles).
+
 ## 2.6 Username readiness assessment
 
 For Entra, GitHub normally forms the managed username from the characters before `@` in the user's UPN, normalizes unsupported characters, and appends the enterprise shortcode.
@@ -152,13 +156,7 @@ The `roles` SCIM mapping depends on app-role assignment. Microsoft documents tha
 
 Every group assigned to the application can contribute an app-role assignment. Before production, test users who belong to multiple assigned groups and prove that each user receives exactly one intended effective enterprise role. If conflicting roles are emitted, redesign using role-homogeneous groups, direct assignments, or another Microsoft-supported deterministic mapping. Never assume role precedence.
 
-If the Guest Collaborator role is absent, follow GitHub's documented app-manifest procedure and use the exact role ID:
-
-```text
-1ebc4a02-e56c-43a6-92a5-02ee09b90824
-```
-
-Changes to the gallery application's manifest should be change-controlled and peer-reviewed.
+The **Guest Collaborator** role may be absent from a newly installed application. Enable it before assigning the contractor group, using the manifest procedure in [03 S5](03-github-enterprise-setup.md#s5-enable-the-guest-collaborator-app-role). Manifest changes must be change-controlled and peer-reviewed.
 
 ## 2.8 Conditional Access policy set
 
