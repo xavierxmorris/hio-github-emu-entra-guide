@@ -30,6 +30,8 @@
 
 ## 7.3 GitHub bootstrap
 
+Related setup: [03 S1](03-github-enterprise-setup.md#s1-secure-the-github-setup-user) through [03 S4](03-github-enterprise-setup.md#s4-verify-the-entra-enterprise-application).
+
 - [ ] enterprise is explicitly EMU.
 - [ ] setup user password is vaulted.
 - [ ] setup user 2FA is enabled.
@@ -41,6 +43,8 @@
 - [ ] correct Entra application is installed.
 
 ## 7.4 SCIM configuration
+
+Related setup: [03 S5](03-github-enterprise-setup.md#s5-enable-the-guest-collaborator-app-role) through [03 S11](03-github-enterprise-setup.md#s11-start-provisioning).
 
 - [ ] correct tenant URL is configured.
 - [ ] connection test passes.
@@ -57,6 +61,8 @@
 - [ ] full provisioning is started only after pilot acceptance.
 
 ## 7.5 Access control
+
+Related setup: [03 S12](03-github-enterprise-setup.md#s12-connect-entra-groups-to-github-teams) and [03 S13](03-github-enterprise-setup.md#s13-scope-contractor-access).
 
 - [ ] enterprise owners are minimal and named.
 - [ ] standard users receive User role.

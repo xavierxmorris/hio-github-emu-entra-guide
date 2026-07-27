@@ -16,6 +16,8 @@
 
 ## 5.2 Joiner process
 
+This assumes the production setup follows the app-role assignments in [03 S6](03-github-enterprise-setup.md#s6-assign-pilot-groups-to-app-roles), provisioning start in [03 S11](03-github-enterprise-setup.md#s11-start-provisioning), and team connections in [03 S12](03-github-enterprise-setup.md#s12-connect-entra-groups-to-github-teams).
+
 1. HR or contractor source creates the named Entra identity.
 2. Required identity proofing and MFA registration complete.
 3. Access request is approved.
@@ -125,6 +127,8 @@ Treat a quarantined or stopped provisioning job as a security incident because l
 ## 5.10 SCIM token rotation
 
 GitHub's setup requires a non-expiring classic PAT, so compensate with vaulting, monitoring, and rotation.
+
+Use the same token creator and connection-test controls as [03 S2](03-github-enterprise-setup.md#s2-create-the-scim-token) and [03 S7](03-github-enterprise-setup.md#s7-create-the-scim-provisioning-connection).
 
 1. Schedule a change window.
 2. Sign in as the setup user using the controlled checkout process.

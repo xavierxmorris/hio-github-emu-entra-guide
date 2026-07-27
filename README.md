@@ -87,7 +87,7 @@ flowchart LR
 
 **Ordering rule:** the Entra enterprise application does not exist until you consent during the GitHub OIDC flow in phase 3. Prepare Entra groups in phase 1, but configure the application only after phase 3.
 
-Reference material: [troubleshooting](docs/06-troubleshooting.md) · [validation checklists](docs/07-validation-checklists.md) · [source register](docs/sources.md).
+Reference material: [troubleshooting](docs/06-troubleshooting.md) · [validation checklists](docs/07-validation-checklists.md) · [demo automation](demo/) · [source register](docs/sources.md).
 
 ## Mining-specific design principles
 

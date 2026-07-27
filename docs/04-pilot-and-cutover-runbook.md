@@ -33,13 +33,15 @@ Do not pilot only with identity administrators on corporate office networks.
 
 ## 4.3 Pre-pilot checklist
 
+Complete the setup sequence through the immediate items in [03 S14](03-github-enterprise-setup.md#s14-harden-and-close-out) before opening the pilot. The post-pilot S14 items stay gated on pilot acceptance.
+
 - [ ] EMU enterprise is provisioned.
 - [ ] hosting and shortcode are final.
-- [ ] setup user, 2FA, and recovery materials are vaulted.
-- [ ] SCIM token is vaulted.
+- [ ] setup user, 2FA, and recovery materials are vaulted from [03 S1](03-github-enterprise-setup.md#s1-secure-the-github-setup-user).
+- [ ] SCIM token is vaulted from [03 S2](03-github-enterprise-setup.md#s2-create-the-scim-token).
 - [ ] Entra emergency accounts are tested.
-- [ ] pilot groups and app roles exist.
-- [ ] UPN collision and length checks are complete.
+- [ ] Guest Collaborator app role and pilot group assignments are ready from [03 S5](03-github-enterprise-setup.md#s5-enable-the-guest-collaborator-app-role) and [03 S6](03-github-enterprise-setup.md#s6-assign-pilot-groups-to-app-roles).
+- [ ] UPN collision and length checks are complete and covered by [03 S10](03-github-enterprise-setup.md#s10-validate-with-provision-on-demand) pilot personas.
 - [ ] Conditional Access is report-only.
 - [ ] test organizations, teams, and repositories exist.
 - [ ] audit and provisioning log owners are available.
@@ -68,6 +70,8 @@ Do not pilot only with identity administrators on corporate office networks.
 
 ### Group and repository authorization
 
+Use the group-to-team connection procedure from [03 S12](03-github-enterprise-setup.md#s12-connect-entra-groups-to-github-teams); this test verifies the result.
+
 1. Add a user to an Entra team group.
 2. Verify GitHub team membership.
 3. Verify expected repository role.
@@ -76,6 +80,8 @@ Do not pilot only with identity administrators on corporate office networks.
 6. Confirm a manually added organization member follows the documented manual-removal behavior.
 
 ### Contractor isolation
+
+Use the contractor scoping model from [03 S13](03-github-enterprise-setup.md#s13-scope-contractor-access); this test verifies the result.
 
 1. Provision with Guest Collaborator role.
 2. Grant one private repository or approved organization.

@@ -115,6 +115,8 @@ Nested group membership and Microsoft 365 groups cannot be connected to GitHub t
 
 Every team group must also be **assigned to the Enterprise Managed User application** before GitHub can connect it to a team. Plan this alongside the role groups; see [03 S6](03-github-enterprise-setup.md#s6-assign-pilot-groups-to-app-roles).
 
+A runnable demo of this group and role model is available in [demo](../demo/).
+
 ## 2.6 Username readiness assessment
 
 For Entra, GitHub normally forms the managed username from the characters before `@` in the user's UPN, normalizes unsupported characters, and appends the enterprise shortcode.

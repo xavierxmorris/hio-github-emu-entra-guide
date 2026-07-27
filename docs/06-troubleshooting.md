@@ -2,6 +2,8 @@
 
 ## 6.1 User is assigned but no GitHub account appears
 
+Related setup: [03 S6](03-github-enterprise-setup.md#s6-assign-pilot-groups-to-app-roles), [03 S8](03-github-enterprise-setup.md#s8-set-provisioning-scope-and-safety-controls), [03 S10](03-github-enterprise-setup.md#s10-validate-with-provision-on-demand), and [03 S11](03-github-enterprise-setup.md#s11-start-provisioning).
+
 Check:
 
 1. provisioning is started;
@@ -16,6 +18,8 @@ Check:
 Use **Provision on demand** and inspect each mapping.
 
 ## 6.2 SCIM connection test fails
+
+Related setup: [03 S7](03-github-enterprise-setup.md#s7-create-the-scim-provisioning-connection), using the token from [03 S2](03-github-enterprise-setup.md#s2-create-the-scim-token).
 
 ### 401 or 403
 
@@ -43,6 +47,8 @@ Do not use an organization SCIM endpoint for an EMU enterprise.
 
 ## 6.3 Provisioning returns 409
 
+Related setup: [03 S9](03-github-enterprise-setup.md#s9-review-user-and-group-attribute-mappings) and [03 S10](03-github-enterprise-setup.md#s10-validate-with-provision-on-demand).
+
 A `409` commonly indicates a normalized username conflict.
 
 1. compare the UPN prefix for conflicting users;
@@ -54,6 +60,8 @@ A `409` commonly indicates a normalized username conflict.
 
 ## 6.4 Provisioning returns 400 for username
 
+Related setup: [03 S9](03-github-enterprise-setup.md#s9-review-user-and-group-attribute-mappings) and [03 S10](03-github-enterprise-setup.md#s10-validate-with-provision-on-demand).
+
 Check:
 
 - username plus `_SHORTCODE` is no more than 39 characters on GitHub.com;
@@ -64,6 +72,8 @@ Check:
 GHE.com managed usernames have a smaller effective character budget because of the hidden suffix.
 
 ## 6.5 User has the wrong enterprise role
+
+Related setup: [03 S6](03-github-enterprise-setup.md#s6-assign-pilot-groups-to-app-roles), [03 S8](03-github-enterprise-setup.md#s8-set-provisioning-scope-and-safety-controls), [03 S9](03-github-enterprise-setup.md#s9-review-user-and-group-attribute-mappings), and [03 S10](03-github-enterprise-setup.md#s10-validate-with-provision-on-demand).
 
 Check:
 
@@ -78,6 +88,8 @@ Treat accidental Enterprise Owner assignment as a security incident until review
 
 ## 6.6 Guest Collaborator role is missing
 
+Related setup: [03 S5](03-github-enterprise-setup.md#s5-enable-the-guest-collaborator-app-role).
+
 Use GitHub's documented Entra manifest procedure. The required role ID is:
 
 ```text
@@ -87,6 +99,8 @@ Use GitHub's documented Entra manifest procedure. The required role ID is:
 Do not invent another GUID. Peer-review the manifest before saving.
 
 ## 6.7 Group is provisioned but cannot connect to a team
+
+Related setup: [03 S6](03-github-enterprise-setup.md#s6-assign-pilot-groups-to-app-roles) and [03 S12](03-github-enterprise-setup.md#s12-connect-entra-groups-to-github-teams).
 
 Check:
 
@@ -100,6 +114,8 @@ Check:
 
 ## 6.8 Removed user still appears in an organization
 
+Related setup: [03 S11](03-github-enterprise-setup.md#s11-start-provisioning) and [03 S12](03-github-enterprise-setup.md#s12-connect-entra-groups-to-github-teams).
+
 SCIM suspension and organization membership are related but not identical.
 
 - Removing the enterprise-app assignment disables the managed account.
@@ -109,6 +125,8 @@ SCIM suspension and organization membership are related but not identical.
 Verify the account is disabled, then remove residual manual membership using the documented process.
 
 ## 6.9 Contractor sees too many repositories
+
+Related setup: [03 S13](03-github-enterprise-setup.md#s13-scope-contractor-access).
 
 Check:
 
@@ -122,6 +140,8 @@ Check:
 Internal repositories retain minimum read visibility for organization members even when base permission is None.
 
 ## 6.10 OIDC sign-in fails
+
+Related setup: [03 S3](03-github-enterprise-setup.md#s3-enable-oidc-single-sign-on), [03 S4](03-github-enterprise-setup.md#s4-verify-the-entra-enterprise-application), and [03 S10](03-github-enterprise-setup.md#s10-validate-with-provision-on-demand).
 
 Check:
 
@@ -163,6 +183,8 @@ Prefer GitHub App installation authentication. For GitHub Enterprise Importer, G
 
 ## 6.13 Provisioning enters quarantine
 
+Related setup: [03 S7](03-github-enterprise-setup.md#s7-create-the-scim-provisioning-connection), [03 S8](03-github-enterprise-setup.md#s8-set-provisioning-scope-and-safety-controls), and [03 S11](03-github-enterprise-setup.md#s11-start-provisioning).
+
 1. open Entra provisioning logs;
 2. identify the first repeated failure;
 3. verify SCIM token and endpoint;
@@ -199,6 +221,8 @@ Plan for disruption:
 - GitHub assistance is required if normalized usernames will change.
 
 ## 6.16 Setup user cannot sign in
+
+Related setup: [03 S1](03-github-enterprise-setup.md#s1-secure-the-github-setup-user) and [03 S3](03-github-enterprise-setup.md#s3-enable-oidc-single-sign-on).
 
 - use the vaulted username and password;
 - use the setup-user 2FA recovery material;
